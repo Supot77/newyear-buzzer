@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.env
+.env.local
+.superpowers/
+coverage/
+tsconfig.tsbuildinfo
+video/
+.vercel
+WSV4mFmrkHLxGlr1.txt
