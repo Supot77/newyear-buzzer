@@ -1,0 +1,89 @@
+/* Hallmark · pre-emit critique: P4 H5 E5 S4 R5 V4 · weakest: S, generic party colors avoided by anchoring on quiz blue, stage ink, and high-contrast green winner state */
+@import "tailwindcss";
+
+:root {
+  --font-display: var(--font-noto-thai), "Noto Sans Thai", system-ui, sans-serif;
+  --font-body: var(--font-noto-thai), "Noto Sans Thai", system-ui, sans-serif;
+
+  --bg-canvas: oklch(96% 0.018 255);
+  --bg-surface: oklch(99% 0.006 255);
+  --bg-muted: oklch(92% 0.025 255);
+  --bg-stage: oklch(18% 0.04 260);
+  --bg-stage-surface: oklch(24% 0.05 260);
+
+  --ink-primary: oklch(19% 0.04 258);
+  --ink-secondary: oklch(42% 0.045 255);
+  --ink-on-dark: oklch(97% 0.01 250);
+  --ink-on-dark-muted: oklch(79% 0.03 252);
+  --ink-on-accent: oklch(98.5% 0.006 245);
+
+  --accent-primary: oklch(49% 0.21 259);
+  --accent-primary-deep: oklch(42% 0.19 260);
+  --accent-gold: oklch(77% 0.17 75);
+  --accent-gold-ink: oklch(19% 0.04 258);
+
+  --state-winner: oklch(49% 0.16 148);
+  --state-winner-deep: oklch(34% 0.11 148);
+  --state-teammate: oklch(46% 0.19 260);
+  --state-teammate-deep: oklch(34% 0.14 260);
+  --state-buzzer: oklch(52% 0.21 25);
+  --state-buzzer-deep: oklch(37% 0.16 25);
+  --state-locked: oklch(38% 0.035 256);
+
+  --bg-error-soft: oklch(93% 0.04 25);
+  --bg-success-soft: oklch(93% 0.05 148);
+  --bg-warn-soft: oklch(94% 0.06 85);
+  --ink-warn: oklch(33% 0.09 55);
+  --overlay-scrim: oklch(18% 0.04 260 / 0.72);
+  --overlay-chip: oklch(18% 0.04 260 / 0.14);
+  --overlay-on-accent: oklch(18% 0.04 260 / 0.24);
+  --border-on-accent: oklch(98.5% 0.006 245 / 0.32);
+
+  --border-subtle: oklch(62% 0.045 255);
+  --border-dark: oklch(38% 0.05 260);
+  --ring-focus: oklch(44% 0.19 260);
+}
+
+html,
+body {
+  overflow-x: clip;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.buzzer-transition {
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease-out,
+    opacity 150ms ease-out;
+}
+
+:where(button, a, input, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--ring-focus);
+  outline-offset: 2px;
+}
+
+:where(button):active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+:where(button, input, select):disabled {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buzzer-transition {
+    transition: none;
+  }
+  :where(button):active:not(:disabled) {
+    transform: none;
+  }
+}
